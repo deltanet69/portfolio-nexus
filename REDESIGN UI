@@ -1,0 +1,107 @@
+UI REDESIGN
+
+## 🎯 OVERVIEW
+Rombak total semua halaman Nexus Digital dengan design baru yang lebih modern dan bold.
+
+# DESIGN SYSTEM
+- **Font Utama:** Instrument Sans
+- **Warna Primer:** #C2FF41 (hijau elektrik)
+- **Warna BUtton:** #C2FF41 (hijau elektrik)
+- **Warna Sekunder:** #8CEAFF (BIru elektrik)
+- **Warna Text:** #ffffff (Putih)
+- **Warna Background:** Hitam #000000 Gradasi ke hita, #303030
+- **Style Global:** Glassmorphism untuk cards, bold typography
+- **Border Radius:** 40px untuk cards, full untuk buttons
+- **Efek Khas:** Backdrop-blur untuk cards, shadow besar saat hover, card menjadi #C2FF41 (hijau elektrik)
+
+## NAVBAR
+- Layout: Logo | Menu | CTA
+- Menu: Home, About, Services, Contact
+- CTA: Get Quote (hijau elektrik)
+- Efek: Glassmorphism untuk navbar (Masing masing section, tidak full navbar)
+- Efek: Backdrop-blur untuk navbar, navbar adalah fixed, untuk home overlay diatas header/hero section
+- logo ( dari :public/new/logo.png)
+
+# HALAMAN UTAMA (HOME)
+
+### Hero Section
+- Layout: Full screen dengan teks di kiri, visual/ilustrasi di kanan
+- Teks baru: "Your digital solution starts here."(Hijau elektrik)
+- Subteks: "We believe great digital products are born at the intersection of beauty and function."(putih)
+- CTA: "Get Quote" (Hijau elektrik) dan "Enquire Now" (glass buttons)
+- Background: (public/new/hero.png)
+
+### Capabilities Section
+- Layout: Grid 3 kolom
+- Judul: "NEXUS CAPABILITIES"
+- Setiap card punya:
+  - Icon glass (dari : public/new/card1.png card2.png card3.png)
+  - Title
+  - Deskripsi singkat
+  - Link "Learn More" dengan efek panah
+- Efek: Card berubah warna menjadi hijau elektrik + text jadi hitam + shadow (hijau elektrik) saat hover
+
+## Running Text
+- Text bergerak dari kiri ke kanan
+- Text: "UI UX Design | Front-End Development | Digital Marketing | Branding"
+- font size : 80px | Putih 50%, Hitam dengan border putih 1px
+- dot di setiap text ( dari ; public/new/dot.png)
+
+### Recent Work Section
+- Layout: 2 kolom untuk project besar, atau grid 3 kolom untuk thumbnail
+- Judul: "NEXUS (hijau elektrik/50%) RECENT WORK (Putih)"
+- Deskripsi: "We put your ideas and thoughts into action with our innovative solutions."
+- Setiap project punya:
+  - Gambar thumbnail 
+  - Title
+  - Category
+  - Hover effect: overlay dengan info
+
+### Why Choose Us Section
+- Layout: 3 card horizontal atau bento grid
+- Judul: "WHY CHOOSE (hijau elektrik/50%) NEXUS SERVICES? (putih)"
+- Subtitle: "We put your ideas and thoughts into action with our innovative solutions."
+- Button : Let's connect with us (hijau elektrik)
+- Item:
+  1. "7 years of experience" + deskripsi
+  2. "End-to-End Execution" + deskripsi
+  3. "A Long-Term Partner" + deskripsi
+- Efek: Glass cards dengan icon besar
+- Icons putih : lucide icon
+
+## Running Text
+- Text bergerak dari kiri ke kanan
+- Text: "Collaboration | Innovation | Quality | Experience"
+- font size : 80px | Putih 50%, Hitam dengan border putih 1px
+- dot di setiap text ( dari ; public/new/dot.png)
+
+### News & Insights Section
+- Layout: Grid blog posts
+- Judul: "NEXUS (hijau elektrik/50%) NEWS & INSIGHTS (putih)"
+- Subtitle: "Web development, design, and digital strategy — straight from the Nexus team."
+- Button : Reach More (hijau elektrik)
+- Setiap post:
+  - Gambar
+  - Category tag (Development, Technology, Marketing)
+  - Title
+  - Read more link
+- Sidebar atau tabs untuk filter kategori
+
+### Footer
+- Layout: 2 kolom (Kanan 70% dan Kiri 30%) (Background hitam)
+- Quick links (masing masing link engan dot warna hitaju elektrik)
+- Newsletter signup (dengan input glass)
+- Social media icons (hijau elektrik)
+- Copyright (warna putih)
+
+## ANIMASI
+- Fade-up saat scroll (pake Framer Motion)
+- Stagger children untuk grid items
+- Hover: scale 1.02 + shadow membesar
+- Page transition: fade
+
+## RESPONSIVE
+- Mobile: stack semua jadi 1 kolom
+- Tablet: grid 2 kolom untuk cards
+- Desktop: sesuai layout
+- Style menu mobile biarkan saja, hanya ganti logo dan warna menu merah menjadi hijau elektrik
