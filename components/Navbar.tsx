@@ -135,7 +135,7 @@ export default function Navbar() {
                                     <Link
                                         href="/contact"
                                         onClick={() => setIsMobileMenuOpen(false)}
-                                        className="flex items-center justify-center mt-60 gap-3 w-full max-w-[280px] py-4 bg-transparent border border-[#C2FF41] text-[#C2FF41] text-lg font-bold rounded-full hover:bg-[#C2FF41] hover:text-black transition-colors"
+                                        className="flex items-center justify-center gap-3 w-full max-w-[280px] py-4 bg-transparent border border-[#C2FF41] text-[#C2FF41] text-lg font-bold rounded-full hover:bg-[#C2FF41] hover:text-black transition-colors"
                                     >
                                         <BotMessageSquare className="w-6 h-6" />
                                         Contact Us
