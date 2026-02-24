@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
@@ -14,10 +14,18 @@ export default function RecentWork() {
             const { data } = await supabase
                 .from("projects")
                 .select("*")
-                .eq("is_published", true)
-                .order("order_index", { ascending: true })
-                .limit(4);
-            if (data) setWorks(data);
+                .order("created_at", { ascending: false }) // "3 project terakhir" usually means latest
+                .limit(3);
+
+            if (data) {
+                const mapped = data.map((p: any) => ({
+                    ...p,
+                    id: p.slug,
+                    image: p.cover_image || "/new/bg/footer.png",
+                    subTitle: p.description
+                }));
+                setWorks(mapped);
+            }
         }
         fetchWorks();
     }, []);
@@ -53,54 +61,66 @@ export default function RecentWork() {
                 </div>
 
                 {/* Works Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
                     {works.map((work, idx) => (
                         <motion.div
                             key={work.id || idx}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, margin: "-100px" }}
-                            transition={{ duration: 0.6, delay: idx * 0.2 }}
-                            className="group relative rounded-[40px] overflow-hidden bg-white/5 border border-white/10 aspect-[4/3] md:aspect-auto md:h-[500px]"
+                            initial={{ opacity: 0, scale: 0.92, y: 24 }}
+                            whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                            viewport={{ once: true, margin: "-50px" }}
+                            transition={{ duration: 0.45, delay: idx * 0.1 }}
+                            className="group relative rounded-[2rem] overflow-hidden aspect-[4/3] cursor-pointer border border-white/5 bg-[#111111]"
                         >
-                            {/* Image background */}
-                            <div
-                                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                                style={{ backgroundImage: `url(${work.images?.[0] || work.thumbnail || "/new/bg/footer.png"})` }}
-                            />
+                            <Link href={`/projects/${work.id}`} className="block w-full h-full">
+                                {/* Image */}
+                                <img
+                                    src={work.image}
+                                    alt={work.title}
+                                    className="object-cover w-full h-full opacity-80 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-100 absolute inset-0"
+                                />
 
-                            {/* Overlay Gradient */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
-
-                            {/* Tag / Category */}
-                            <div className="absolute top-6 left-6 flex gap-2">
-                                {work.category && (
-                                    <span className="px-4 py-2 rounded-full bg-[#C2FF41] text-black text-xs font-bold uppercase tracking-wider shadow-lg">
-                                        {work.category}
-                                    </span>
-                                )}
-                            </div>
-
-                            {/* Content Bottom */}
-                            <div className="absolute bottom-0 left-0 right-0 p-8 flex flex-col justify-end transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                                {work.client_name && (
-                                    <p className="text-white/60 mb-2 uppercase text-sm tracking-widest">{work.client_name}</p>
-                                )}
-                                <h3 className="text-3xl font-bold text-white mb-6 group-hover:text-[#C2FF41] transition-colors">
-                                    {work.title}
-                                </h3>
-
-                                {/* View Project Button */}
-                                <div className="overflow-hidden h-0 group-hover:h-auto opacity-0 group-hover:opacity-100 transition-all duration-500 delay-100">
-                                    <Link href="/projects" className="inline-flex items-center gap-2 text-white font-bold hover:text-[#C2FF41] transition-colors">
-                                        View Portfolio <ArrowRight className="w-5 h-5" />
-                                    </Link>
+                                {/* Category Badge */}
+                                <div className="absolute top-6 left-6 px-4 py-2 bg-black/40 backdrop-blur-md border border-white/10 rounded-full z-20">
+                                    <span className="text-xs font-semibold text-white tracking-wide uppercase">{work.category}</span>
                                 </div>
-                            </div>
+
+                                {/* Year badge */}
+                                {work.year && (
+                                    <div className="absolute top-6 right-6 px-3 py-1.5 bg-black/40 backdrop-blur-md border border-white/10 rounded-full z-20">
+                                        <span className="text-xs font-bold text-[#C2FF41]">{work.year}</span>
+                                    </div>
+                                )}
+
+                                {/* Dark overlay */}
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500 pointer-events-none" />
+
+                                {/* Hover info card / Bottom content */}
+                                <div className="absolute bottom-6 left-6 right-6 p-6 rounded-[1.5rem] bg-[#111111]/90 backdrop-blur-md border border-white/10 text-white translate-y-4 group-hover:translate-y-0 transition-all duration-500 ease-out shadow-2xl z-20 group-hover:border-[#C2FF41]/50">
+                                    <div className="flex justify-between items-center gap-4">
+                                        <div className="space-y-1 min-w-0">
+                                            <h3 className="text-xl font-bold truncate text-white">{work.title}</h3>
+                                            <p className="text-sm text-neutral-400 line-clamp-1">{work.subTitle}</p>
+                                            {/* Tags preview */}
+                                            {work.tags && work.tags.length > 0 && (
+                                                <div className="flex flex-wrap gap-2 pt-2">
+                                                    {(work.tags).slice(0, 3).map((tag: string) => (
+                                                        <span key={tag} className="text-[10px] font-semibold bg-white/5 text-neutral-300 border border-white/10 rounded-full px-2.5 py-1 tracking-wide">
+                                                            {tag}
+                                                        </span>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </div>
+                                        <div className="flex-shrink-0 p-3 bg-[#C2FF41] rounded-full text-black group-hover:scale-110 transition-transform duration-300">
+                                            <ArrowUpRight className="w-5 h-5" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </Link>
                         </motion.div>
                     ))}
                     {works.length === 0 && (
-                        <div className="col-span-1 md:col-span-2 text-center py-20 text-neutral-500">
+                        <div className="col-span-1 md:col-span-2 lg:col-span-3 text-center py-20 text-neutral-500">
                             Loading projects...
                         </div>
                     )}

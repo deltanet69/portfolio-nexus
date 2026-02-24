@@ -50,7 +50,7 @@ export default function Hero() {
                         </Link>
 
                         <Link
-                            href="/enquire"
+                            href="/contact"
                             className="w-full sm:w-auto px-8 py-4 bg-white/5 backdrop-blur-md border border-white/20 text-white font-bold rounded-full hover:bg-white/10 transition-colors flex items-center justify-center gap-2"
                         >
                             Enquire Now

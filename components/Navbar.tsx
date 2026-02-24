@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { Menu, X, BotMessageSquare } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function Navbar() {
     const pathname = usePathname();
@@ -38,10 +39,10 @@ export default function Navbar() {
             className={`fixed top-0 w-full z-[150] transition-all duration-300 ${isScrolled ? "py-4" : "py-7"
                 }`}
         >
-            <div className="container mx-auto px-6 lg:px-8 flex items-center justify-between">
+            <div className="container mx-auto px-6 lg:px-6 flex items-center justify-between">
                 {/* Logo Section */}
                 <Link href="/" className="flex items-center cursor-pointer z-50 bg-white/5 border border-white/10 backdrop-blur-md px-6 py-2 rounded-xl shadow-lg">
-                    <div className="relative h-10 w-32 md:h-12 md:w-36 overflow-hidden">
+                    <div className="relative h-10 w-32 md:h-12 md:w-30 overflow-hidden">
                         <img
                             src="/new/logo.png"
                             alt="Nexus Digital"
@@ -60,8 +61,8 @@ export default function Navbar() {
                                     key={link.name}
                                     href={link.href}
                                     className={`text-lg transition-colors ${active
-                                            ? "text-[#C2FF41] font-bold"
-                                            : "text-white font-normal hover:text-[#C2FF41]"
+                                        ? "text-[#C2FF41] font-bold"
+                                        : "text-white font-normal hover:text-[#C2FF41]"
                                         }`}
                                 >
                                     {link.name}
@@ -84,46 +85,66 @@ export default function Navbar() {
 
                 {/* Mobile Menu Toggle */}
                 <button
-                    className="lg:hidden text-white z-50"
+                    className={`lg:hidden flex items-center justify-center z-50 transition-all ${isMobileMenuOpen ? "text-white" : "text-[#C2FF41] bg-white/5 border border-white/10 backdrop-blur-md px-3 py-2 rounded-xl shadow-lg"}`}
                     onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 >
-                    {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6 text-[#C2FF41]" />}
+                    {isMobileMenuOpen ? <X className="w-10 h-10 mr-1 " /> : <Menu className="w-7 h-7" />}
                 </button>
 
                 {/* Mobile Navigation Dropdown */}
-                <div
-                    className={`lg:hidden fixed inset-0 bg-black/95 backdrop-blur-xl z-40 flex flex-col items-center justify-center transition-all duration-300 ${isMobileMenuOpen
-                        ? "opacity-100 pointer-events-auto"
-                        : "opacity-0 pointer-events-none"
-                        }`}
-                >
-                    <nav className="flex flex-col items-center gap-8">
-                        {navLinks.map((link) => {
-                            const active = isActive(link.href);
-                            return (
-                                <Link
-                                    key={link.name}
-                                    href={link.href}
-                                    onClick={() => setIsMobileMenuOpen(false)}
-                                    className={`text-2xl transition-colors ${active
-                                            ? "text-[#C2FF41] font-bold"
-                                            : "text-white font-normal hover:text-[#C2FF41]"
-                                        }`}
-                                >
-                                    {link.name}
-                                </Link>
-                            );
-                        })}
-                        <Link
-                            href="/contact"
-                            onClick={() => setIsMobileMenuOpen(false)}
-                            className="flex items-center gap-3 px-8 py-3 bg-transparent border border-[#C2FF41] text-[#C2FF41] text-lg font-bold rounded-full mt-4 hover:bg-[#C2FF41] hover:text-black transition-colors"
+                <AnimatePresence>
+                    {isMobileMenuOpen && (
+                        <motion.div
+                            initial={{ opacity: 0, y: -20, filter: "blur(10px)" }}
+                            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                            exit={{ opacity: 0, y: -20, filter: "blur(10px)" }}
+                            transition={{ duration: 0.4, ease: "easeOut" }}
+                            className="lg:hidden fixed inset-0 bg-black/50 backdrop-blur-xl z-40 flex flex-col items-center justify-start pt-36"
                         >
-                            <BotMessageSquare className="w-6 h-6" />
-                            Contact Us
-                        </Link>
-                    </nav>
-                </div>
+                            <nav className="flex flex-col items-center gap-8 w-full">
+                                {navLinks.map((link, i) => {
+                                    const active = isActive(link.href);
+                                    return (
+                                        <motion.div
+                                            key={link.name}
+                                            initial={{ opacity: 0, y: 20 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            exit={{ opacity: 0, y: 20 }}
+                                            transition={{ duration: 0.3, delay: 0.1 + i * 0.05, ease: "easeOut" }}
+                                        >
+                                            <Link
+                                                href={link.href}
+                                                onClick={() => setIsMobileMenuOpen(false)}
+                                                className={`text-4xl transition-colors block text-center ${active
+                                                    ? "text-[#C2FF41] font-bold"
+                                                    : "text-white font-normal hover:text-[#C2FF41]"
+                                                    }`}
+                                            >
+                                                {link.name}
+                                            </Link>
+                                        </motion.div>
+                                    );
+                                })}
+                                <motion.div
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: 20 }}
+                                    transition={{ duration: 0.3, delay: 0.1 + navLinks.length * 0.05, ease: "easeOut" }}
+                                    className="mt-10 w-full flex justify-center px-6"
+                                >
+                                    <Link
+                                        href="/contact"
+                                        onClick={() => setIsMobileMenuOpen(false)}
+                                        className="flex items-center justify-center mt-60 gap-3 w-full max-w-[280px] py-4 bg-transparent border border-[#C2FF41] text-[#C2FF41] text-lg font-bold rounded-full hover:bg-[#C2FF41] hover:text-black transition-colors"
+                                    >
+                                        <BotMessageSquare className="w-6 h-6" />
+                                        Contact Us
+                                    </Link>
+                                </motion.div>
+                            </nav>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
             </div>
         </div>
     );
